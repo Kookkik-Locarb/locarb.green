@@ -1,29 +1,15 @@
-# LO-CARB Website Revamp 2027 (prototype)
+# LO-CARB website 2027
 
-Static prototype of the LO-CARB website (TH/EN), exported from the Claude Design canvas.
+The whole website is one self-contained file: `index.html` (fonts and images are embedded).
 
-## Structure
-- `index.html` – redirects to `Main.dc.html` (Home)
-- `*.dc.html` – one file per page (Home, About, Solutions, Blog, Article detail, Contact)
-- `support.js` – the Design Component runtime that renders each `.dc.html` page
-- `assets/` – images, video, fonts and the shared stylesheet `site.css`
+Pages are in-file views, opened with a hash:
+- Home: `index.html`
+- Our story `#story` · Certificates `#certificates`
+- Solutions: `#ifrs` · `#carboncal` · `#issb` · `#carbonscout` · `#reporting`
+- Portfolio `#portfolio` · Articles `#articles` · Article detail `#news`
+- Contact `#contact-us`
 
-## Run locally
-Serve the folder with any static server (opening the files directly from disk will not load the runtime), e.g.
-
-```bash
-npx serve .
-# or
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000/
+`Main.dc.html` only redirects to `index.html` (kept so old links still work).
 
 ## Deploy on GitHub Pages
-1. Create a repository and upload the contents of this folder to the root of the default branch.
-2. In **Settings → Pages**, choose **Deploy from a branch**, select the branch and `/ (root)`, then save.
-3. The site will be served at `https://<user>.github.io/<repo>/`.
-
-## Notes
-- Mockup / placeholder content (Lorem ipsum, `[TBC]` figures, sections marked “Mockup · awaiting BD content”) is for development preview only.
-- Fonts from Google Fonts and the Google Maps embeds need an internet connection.
+Upload `index.html`, `Main.dc.html` and this README to the root of the branch, then in Settings → Pages choose "Deploy from a branch" with `/ (root)`.
