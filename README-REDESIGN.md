@@ -1,19 +1,31 @@
-# LO-CARB website — redesign (2026)
+# LO-CARB website — redesign package (Locarb2027)
 
-## What changed
-- `Main.dc.html` is the new website. It is a single self-contained file (fonts and images embedded) and contains these pages as in-file views:
-  - Home (`Main.dc.html`)
-  - LO-CARB's story (`#story`), Certificates (`#certificates`)
-  - Our solutions: IFRS S1 & S2 (`#ifrs`), CarbonCal + Carbon Camp (`#carboncal`), ISSB Training (`#issb`), Carbon Scout (`#carbonscout`), Sustainability Reporting & Consulting (`#reporting`)
-  - Contact (`#contact-us`)
-- The old page files for those pages (`About-Story`, `About-Certificates`, `Solution-*`, `Contact`) now redirect to the matching view in `Main.dc.html`, so existing links keep working.
-- `index.html` still redirects to `Main.dc.html`.
-- Blog, Portfolio and Board pages are unchanged (original files) until they are redesigned.
+Updated: 1 Dec 2026
 
-## Brand rules used
-Colours Green #0EA552, Black #000, Eggwhite #F3F0DF (no white, no gradients). Termina + STIX Two Text (EN accents, uppercase) and Anakotmai (TH). Square corners except pill chips and round markers.
+## What to deploy
+- `Main.dc.html` — the complete new website (single self-contained file: all pages, fonts and images are embedded).
+- `index.html` — redirects to `Main.dc.html`.
 
-## To confirm before going live (BD)
-- Mockup content: CarbonCal figures (120+ / 1,500+ / 250K) and user quotes, Carbon Scout area and tCO2e (12,000+ rai / 450K), ISSB format/duration (2 days / 12 hours) and past training, Reporting selected projects.
-- Certificate issuer/year details; official logo files for ISO, TGO (CFO) and BSI (only the ISSB Training Partner / IFRS Sustainability Alliance marks are in place).
-- Contact forms open the visitor's email app (no backend yet); careers go to hr@locarb.green, everything else to contact@locarb.green.
+## Old page URLs (kept as redirects, no old design)
+| Old file | Goes to |
+|---|---|
+| About-Story.dc.html, About-Board.dc.html | Main.dc.html#story |
+| About-Certificates.dc.html | Main.dc.html#certificates |
+| Solution-IFRS / -CarbonCal / -ISSB / -CarbonScout / -Reporting .dc.html | #ifrs / #carboncal / #issb / #carbonscout / #reporting |
+| Contact.dc.html | Main.dc.html#contact-us |
+| Blog.dc.html, Blog-Articles, Blog-Article, Blog-Knowledge | Main.dc.html#articles |
+| Blog-News, Blog-News-Detail | Main.dc.html#news |
+| Blog-Portfolio, Portfolio-Detail, Blog-Story | Main.dc.html#portfolio |
+
+## Source assets
+- `assets/certs/` — official certificate logos (ISO, CFO, BSI, ISSB Training Partner)
+- `assets/hero/` — “Thailand’s first member of” hero banner: desktop 2560×1352, tablet 2048×1900, mobile 1080×2160
+- `assets/logos/` — Carbon Scout logo (transparent + original)
+- `clients/` — client logo source files
+- `data/` — content data
+
+## Design system
+Figma: https://www.figma.com/design/9bRX115DKLu0NunbACA9Le (tokens, text styles, components, dev handoff).
+
+## Still to confirm with BD
+Mock figures and testimonials, insight excerpts, client logo usage rights, IFRS membership year.
