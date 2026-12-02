@@ -1,15 +1,16 @@
-# LO-CARB website 2027
+# LO-CARB Website
 
-The whole website is one self-contained file: `index.html` (fonts and images are embedded).
+เว็บไซต์ LO-CARB — Green that grows.
 
-Pages are in-file views, opened with a hash:
-- Home: `index.html`
-- Our story `#story` · Certificates `#certificates`
-- Solutions: `#ifrs` · `#carboncal` · `#issb` · `#carbonscout` · `#reporting`
-- Portfolio `#portfolio` · Articles `#articles` · Article detail `#news`
-- Contact `#contact-us`
+ทั้งเว็บอยู่ในไฟล์เดียว `index.html` (รูป ฟอนต์ และวิดีโอฝังอยู่ในไฟล์แล้ว) ไม่ต้อง build
 
-`Main.dc.html` only redirects to `index.html` (kept so old links still work).
+## วิธีเปิดใช้งานด้วย GitHub Pages
+1. อัปโหลด `index.html`, `.nojekyll` และ `README.md` ไว้ที่ root ของ repository
+2. ไปที่ **Settings → Pages**
+3. ที่ **Source** เลือก **Deploy from a branch** → branch `main` → โฟลเดอร์ `/ (root)` → **Save**
+4. รอประมาณ 1–2 นาที เว็บจะออนไลน์ที่ `https://<username>.github.io/<repository>/`
 
-## Deploy on GitHub Pages
-Upload `index.html`, `Main.dc.html` and this README to the root of the branch, then in Settings → Pages choose "Deploy from a branch" with `/ (root)`.
+## หมายเหตุ
+- ไฟล์ `index.html` มีขนาดประมาณ 15 MB ซึ่งอัปโหลดผ่านหน้าเว็บ GitHub ได้ (จำกัด 25 MB ต่อไฟล์)
+- หน้าต่าง ๆ ใช้ลิงก์แบบ `#` เช่น `#contact-us`, `#articles`, `#portfolio`
+- `.nojekyll` ทำให้ GitHub Pages แสดงไฟล์ตามที่อัปโหลดโดยไม่ประมวลผลเพิ่ม
