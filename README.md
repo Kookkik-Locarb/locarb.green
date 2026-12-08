@@ -1,20 +1,29 @@
-# LO-CARB Website
+# LO-CARB Website Revamp 2027 (prototype)
 
-เว็บไซต์ LO-CARB — Green that grows.
+Static prototype of the LO-CARB website (TH/EN), exported from the Claude Design canvas.
 
-## โครงสร้างไฟล์
-- `index.html` — **หน้าเว็บหลัก (เวอร์ชันล่าสุด)** ทุกหน้าอยู่ในไฟล์นี้ (หน้าแรก, เกี่ยวกับเรา, โซลูชัน, บทความ, ผลงาน, ติดต่อเรา) รูปและฟอนต์ฝังอยู่ในไฟล์แล้ว
-- `*.dc.html` — ไฟล์หน้าแยกรายหน้า (Main, About, Solution, Blog, Contact ฯลฯ) ที่เผยแพร่มาพร้อมกับเว็บ
-- `assets/` — รูปภาพ ฟอนต์ วิดีโอ และไฟล์ CSS ที่ไฟล์หน้าแยกใช้
-- `.nojekyll` — ให้ GitHub Pages แสดงไฟล์ตามที่อัปโหลดโดยไม่ประมวลผลเพิ่ม
+## Structure
+- `index.html` – redirects to `Main.dc.html` (Home)
+- `*.dc.html` – one file per page (Home, About, Solutions, Blog, Article detail, Contact)
+- `support.js` – the Design Component runtime that renders each `.dc.html` page
+- `assets/` – images, video, fonts and the shared stylesheet `site.css`
 
-## วิธีเปิดใช้งานด้วย GitHub Pages
-1. อัปโหลดไฟล์และโฟลเดอร์ทั้งหมดไว้ที่ root ของ repository (คงโครงสร้างโฟลเดอร์ `assets/` ไว้)
-2. ไปที่ **Settings → Pages**
-3. ที่ **Source** เลือก **Deploy from a branch** → branch `main` → โฟลเดอร์ `/ (root)` → **Save**
-4. รอประมาณ 1–2 นาที เว็บจะออนไลน์ที่ `https://<username>.github.io/<repository>/`
+## Run locally
+Serve the folder with any static server (opening the files directly from disk will not load the runtime), e.g.
 
-## หมายเหตุ
-- ไฟล์ใหญ่ที่สุดคือ `index.html` (~15 MB) ยังอยู่ในขีดจำกัด 25 MB ต่อไฟล์ของการอัปโหลดผ่านหน้าเว็บ GitHub
-- การอัปโหลดผ่านหน้าเว็บ GitHub รับได้ครั้งละ 100 ไฟล์ ถ้ามีไฟล์มากกว่านั้น ให้อัปโหลดโฟลเดอร์ `assets/` แยกเป็นอีกรอบ หรือใช้ GitHub Desktop / `git push`
-- หน้าต่าง ๆ ใน `index.html` ใช้ลิงก์แบบ `#` เช่น `#contact-us`, `#articles`, `#portfolio`
+```bash
+npx serve .
+# or
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/
+
+## Deploy on GitHub Pages
+1. Create a repository and upload the contents of this folder to the root of the default branch.
+2. In **Settings → Pages**, choose **Deploy from a branch**, select the branch and `/ (root)`, then save.
+3. The site will be served at `https://<user>.github.io/<repo>/`.
+
+## Notes
+- Mockup / placeholder content (Lorem ipsum, `[TBC]` figures, sections marked “Mockup · awaiting BD content”) is for development preview only.
+- Fonts from Google Fonts and the Google Maps embeds need an internet connection.
