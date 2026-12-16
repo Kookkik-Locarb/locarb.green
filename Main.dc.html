@@ -11827,4 +11827,19 @@ var wasDesk=desk();window.addEventListener('resize',function(){var d=desk();if(d
 function go(){try{run(document.body);fit();}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 var pend=[],q=0;try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(a){if(a.nodeType===1&&!(a.classList&&a.classList.contains('kp')))pend.push(a);else if(a.nodeType===3&&!a.__tw&&a.parentNode)pend.push(a.parentNode);});});if(q||!pend.length)return;q=setTimeout(function(){q=0;var l=pend.splice(0);l.forEach(function(r){if(r.isConnected){try{run(r);}catch(e){}}});try{fit();}catch(e){}},150);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+})();</script><script id="nf-js">(function(){
+/* Stat numbers (12,000+, 450K, IFRS, 2,500,000+) are single unbreakable tokens: below 1101px only, scale the
+   number down just enough to fit its own column when it would otherwise overflow. Desktop (>=1101px) is untouched. */
+var SEL='#v-carbonscout .n9-list li > b, .kn-v';
+function fitOne(b){b.style.removeProperty('font-size');if(window.innerWidth>=1101)return;var li=b.parentElement;if(!li||!b.offsetWidth)return;
+  var cs=getComputedStyle(li),avail=li.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var rg=document.createRange();rg.selectNodeContents(b);var need=rg.getBoundingClientRect().width;
+  if(need>avail+0.5&&avail>0){var f=parseFloat(getComputedStyle(b).fontSize);var nf=Math.max(f*0.55,Math.floor(f*avail/need*10)/10-0.2);b.style.setProperty('font-size',nf+'px','important');}}
+function fitAll(){document.querySelectorAll(SEL).forEach(fitOne);}
+var t=0;function later(d){clearTimeout(t);t=setTimeout(fitAll,d||120);}
+window.addEventListener('resize',function(){later(150);});window.addEventListener('hashchange',function(){later(500);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){later(300);});else later(300);
+try{var mo=new MutationObserver(function(ms){var s=new Set();ms.forEach(function(m){var e=m.target.nodeType===3?m.target.parentElement:m.target;var b=e&&e.closest&&e.closest(SEL);if(b)s.add(b);});s.forEach(fitOne);});
+ mo.observe(document.body,{subtree:true,characterData:true,childList:true});}catch(e){}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.nu-opt'))later(80);});
 })();</script></body></html>
